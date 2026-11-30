@@ -91,12 +91,50 @@ function incotermFlow(out) {
   next();
 }
 
-function answer(q, out) {
+
+function skillGlossary(q) {
+  if (typeof TERMS === 'undefined') return null;
+  const m = q.match(/(?:what(?:'s| is| does)|define|meaning of|explain|what do you mean by)\s+(?:an?\s+|the\s+)?(.{2,60}?)\s*(?:\?|mean\??|stand for\??)?$/i);
+  const key = (m ? m[1] : q).toLowerCase().replace(/[?.!]+$/, '').trim(); if (key.length < 2) return null;
+  const hit = TERMS.filter(g => { const t = g.term.toLowerCase(); const ab = (t.match(/\(([^)]+)\)/) || [])[1]; const base = t.replace(/\s*\([^)]*\)/, '').trim(); return key === t || key === base || (ab && key === ab.toLowerCase()); });
+  if (!hit.length && !m) return null;
+  const found = hit.length ? hit : TERMS.filter(g => g.term.toLowerCase().includes(key)).slice(0, 3);
+  if (!found.length) return null;
+  return { title: 'Glossary', lines: found.map(g => g.term + ': ' + g.en), links: [['Open the glossary', '#/glossary']] };
+}
+function skillEta(q) {
+  const d = q.match(/(\d{4})-(\d{2})-(\d{2})/); const tr = q.match(new RegExp('(?:transit|takes?|in)\\s*(?:time)?[^\\d]{0,8}' + NUM + '\\s*days?', 'i')) || q.match(new RegExp(NUM + '\\s*days?\\s*(?:transit|voyage|sailing)', 'i'));
+  if (!/eta|arriv|transit|sailing|voyage/i.test(q) || !d || !tr) return null;
+  const dt = new Date(Date.UTC(+d[1], +d[2] - 1, +d[3])); dt.setUTCDate(dt.getUTCDate() + Math.round(n(tr[1])));
+  const wk = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dt.getUTCDay()];
+  return { title: 'Estimated arrival', lines: [d[0] + ' + ' + tr[1] + ' days = ' + dt.toISOString().slice(0, 10) + ' (' + wk + ')', 'Calendar days only. Port delays, transhipment, cut-offs and customs clearance time are not included.'], links: [['Open Demurrage and free-time tool', '#/demurrage']] };
+}
+function skillDocs(q) {
+  if (!/(document|paperwork|checklist|what do i need)/i.test(q) || !/(import|export|ship|clear|customs)/i.test(q)) return null;
+  const imp = /import/i.test(q) || !/export/i.test(q);
+  const L = imp ? ['Commercial invoice (seller to buyer)', 'Packing list', 'Transport document: bill of lading (sea) or air waybill', 'Import declaration filed with the destination customs (usually by a licensed broker)', 'Certificate of origin, only if you claim a preferential rate', 'Insurance certificate, if the Incoterm or your policy needs it', 'Permits or licences for regulated goods (food, chemicals, electronics, medicines and others)'] :
+    ['Commercial invoice', 'Packing list', 'Booking confirmation and shipping instructions to the carrier or forwarder', 'Export declaration filed with the origin customs', 'Export licence, only for controlled goods', 'Certificate of origin or other certificates the buyer asks for', 'Bill of lading or air waybill issued by the carrier'];
+  return { title: (imp ? 'Typical import' : 'Typical export') + ' documents', lines: L.concat(['This is a general list. Exact requirements depend on the country and the goods: confirm on the official customs site. For Bangladesh, sourced notes are in Country Resources.']), links: [['Open Country Resources', '#/country'], ['Open the Import/Export checklist', '#/checklist']] };
+}
+let hsLoading = null;
+function loadHs() { if (typeof HS_CODES !== 'undefined') return Promise.resolve(); if (!hsLoading) hsLoading = new Promise(r => { const s = document.createElement('script'); s.src = 'js/data/hs.js'; s.onload = r; s.onerror = r; document.head.append(s); }); return hsLoading; }
+async function skillHs(q) {
+  if (!/\bhs\b|hs code|harmoni[sz]ed|tariff (?:code|heading)/i.test(q)) return null;
+  await loadHs(); if (typeof HS_CODES === 'undefined') return { title: 'HS code', lines: ['The HS data did not load. Try the HS lookup tool.'], links: [['Open HS lookup', '#/hslookup']] };
+  const stop = new Set(['hs', 'code', 'codes', 'for', 'the', 'of', 'what', 'is', 'find', 'a', 'an', 'harmonized', 'harmonised', 'tariff', 'heading', 'number', 'whats', 'my', 'to', 'and', 'in']);
+  const nz = x => x.toLowerCase().replace(/t[- ]shirts?/g, 'tshirt'); const words = nz(q).split(/[^a-z]+/).filter(w => w.length > 2 && !stop.has(w)); if (!words.length) return { title: 'HS code', lines: ['Tell me the product, for example "HS code for cotton t-shirts".'], links: [['Open HS lookup', '#/hslookup']] };
+  const sc = HS_CODES.map(([c, d]) => { const dl = nz(d); let k = 0; words.forEach(w => { if (new RegExp('\\b' + w + '(s|es)?\\b').test(dl)) k += 2; else if (dl.includes(w)) k += 1; }); return [k, c, d]; }).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0] || a[1].localeCompare(b[1])).slice(0, 5);
+  if (!sc.length) return { title: 'HS code', lines: ['No close match in the HS 2022 list. Try other words or the HS lookup tool.'], links: [['Open HS lookup', '#/hslookup']] };
+  return { title: 'HS 2022 candidates (text match only)', lines: sc.map(x => x[1].slice(0, 4) + '.' + x[1].slice(4) + '  ' + x[2]).concat(['These are word matches in the WCO HS 2022 list, not a classification ruling. National tariff lines (8 to 10 digits) and duty rates differ by country and are not held here: check the official tariff.']), links: [['Open HS lookup with official tariff links', '#/hslookup']] };
+}
+async function answer(q, out) {
   out.replaceChildren();
-  const s = [skillCbm, skillReorder, skillCountry].map(f => f(q)).filter(Boolean);
+  const s = [skillCbm, skillReorder, skillEta, skillDocs, skillCountry].map(f => f(q)).filter(Boolean);
+  if (!s.length) { const h = await skillHs(q); if (h) s.push(h); }
+  if (!s.length) { const g = skillGlossary(q); if (g) s.push(g); }
   if (/incoterm|fob|cif|exw|ddp|dap|fca|who pays|shipping terms/i.test(q) && /which|choose|pick|recommend|should|best/i.test(q)) { const d = document.createElement('div'); incotermFlow(d); out.append(d); return; }
   if (/landed/i.test(q) && !s.length) s.push({ title: 'Landed cost', lines: ['Landed cost = goods + freight + insurance + duty + taxes + local charges. The tool is route-based: you pick origin, destination, ports, Incoterm and mode.', 'Tip: paste your invoice or packing-list text into the box on the Landed Cost page and check each value before applying.'], links: [['Open Landed Cost', '#/landed']] });
-  if (!s.length) { const m = document.createElement('div'); m.className = 'notebox'; m.textContent = 'I cannot answer that myself. I handle: CBM from carton sizes, reorder point, which Incoterm to choose (guided), and what official import-tax data this site holds for a country. I do not guess rates or give legal advice. You can search the site instead.';
+  if (!s.length) { const m = document.createElement('div'); m.className = 'notebox'; m.textContent = 'I cannot answer that myself. I handle: CBM from carton sizes, reorder point, which Incoterm to choose (guided), glossary meanings, HS code candidates, typical import/export documents, arrival date from transit days, and what official import-tax data this site holds for a country. I do not guess rates or give legal advice. You can search the site instead.';
     const a = document.createElement('a'); a.href = '#/ask'; a.textContent = 'Search the site'; a.onclick = () => { window.SCMAskQ = q; }; a.style.display = 'inline-block'; a.style.marginTop = '8px'; m.append(document.createElement('br'), a); out.append(m); return; }
   s.forEach(r => { const c = document.createElement('div'); c.className = 'notebox'; c.style.marginBottom = '10px'; const h = document.createElement('b'); h.textContent = r.title; c.append(h); r.lines.forEach(L => { const p = document.createElement('p'); p.textContent = L; c.append(p); }); r.links.forEach(([tx, u]) => { const a = document.createElement('a'); a.href = u; a.textContent = tx; c.append(a); }); out.append(c); });
 }
@@ -108,7 +146,7 @@ registerTool({ id: 'assistant', icon: 'search', title: ['SCM Assistant (preview)
   const lab = el('label', '', 'Your request'); lab.htmlFor = 'asstQ'; lab.style.cssText = 'flex-basis:100%;margin:0';
   const go = el('button', 'btn p', 'Ask'); go.type = 'submit'; form.append(lab, inp, go);
   const ex = el('div', 'm'); ex.style.margin = '8px 0'; ex.append('Try: ');
-  ['150 cartons 60x40x35 cm, 18 kg each', 'reorder point demand 40 per day lead time 12 days safety stock 100', 'Which Incoterm should I choose?', 'What VAT does Singapore charge on imports?'].forEach(x => { const bt = el('button', 'btn', x); bt.type = 'button'; bt.style.cssText = 'margin:2px 6px 2px 0;font-size:13px'; bt.onclick = () => { inp.value = x; answer(x, out); }; ex.append(bt); });
+  ['What is demurrage?', 'HS code for cotton t-shirts', 'Documents needed to import', 'ETA departing 2026-12-10 transit 28 days', '150 cartons 60x40x35 cm, 18 kg each', 'reorder point demand 40 per day lead time 12 days safety stock 100', 'Which Incoterm should I choose?', 'What VAT does Singapore charge on imports?'].forEach(x => { const bt = el('button', 'btn', x); bt.type = 'button'; bt.style.cssText = 'margin:2px 6px 2px 0;font-size:13px'; bt.onclick = () => { inp.value = x; answer(x, out); }; ex.append(bt); });
   const out = el('div'); out.setAttribute('aria-live', 'polite');
   form.onsubmit = e => { e.preventDefault(); if (inp.value.trim()) answer(inp.value.trim(), out); };
   b.append(form, ex, out, el('div', 'notebox', 'Honest limits: this is a rule-based helper, not an AI model. It cannot read documents it does not understand, will not invent rates, and its results are estimates to check, not advice.')); b.lastChild.style.marginTop = '16px';
