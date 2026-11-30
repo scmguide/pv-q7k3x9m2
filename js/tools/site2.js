@@ -30,7 +30,7 @@ const LINKS = { 'Inventory Management': '#/inventory', 'Procurement Management':
 
 registerTool({ id: 'home', icon: 'dashboard', title: ['Home', 'হোম'], blurb: ['', ''], async render(root) {
   const w = el('div');
-  const hero = el('section', 'hero4'); hero.style.backgroundImage = 'url(img/lib/hero-network.webp)';
+  const hero = el('section', 'hero4'); const hbg = el('div','hbg'); hbg.style.backgroundImage = 'url(img/lib/hero-network.webp)'; hbg.setAttribute('aria-hidden','true'); hero.append(hbg, el('div','hshine')); const mp = el('button','mpause',t('Pause motion','মোশন বন্ধ')); mp.type='button'; mp.setAttribute('aria-pressed','false'); mp.onclick=()=>{const o=hero.classList.toggle('still'); mp.setAttribute('aria-pressed',o); mp.textContent=o?t('Play motion','মোশন চালু'):t('Pause motion','মোশন বন্ধ');}; hero.append(mp);
   const hin = el('div', 'in');
   hin.append(el('h1', '', T('Plan, price and move goods across borders with confidence', 'সীমান্ত পেরিয়ে মাল পরিকল্পনা, খরচ নির্ধারণ ও পরিবহন, আত্মবিশ্বাসের সাথে')),
     el('p', 'lead', T('Free supply chain, logistics and international trade tools and guides. Work out landed cost, plan container loads, check Incoterms and learn the method behind each result.', 'বিনামূল্যে সাপ্লাই চেইন, লজিস্টিকস ও আন্তর্জাতিক বাণিজ্যের টুল ও গাইড। ল্যান্ডেড কস্ট হিসাব, কন্টেইনার লোড পরিকল্পনা, Incoterms যাচাই এবং প্রতিটি ফলাফলের পদ্ধতি শিখুন।')));
