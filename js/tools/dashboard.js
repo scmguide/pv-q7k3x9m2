@@ -107,7 +107,7 @@ registerTool({
     const lk=el('div','card'); lk.style.marginTop='12px';
     lk.append(el('h3','',t('More free tools','আরও ফ্রি টুল')));
     const a=el('a','','Global SCM Guide - '+t('glossary, news and courses on the web','ওয়েবে শব্দকোষ, খবর ও কোর্স'));
-    a.href='https://scmguide.github.io/'; a.target='_blank'; a.rel='noopener noreferrer';
+    a.href=((window.SITE&&window.SITE.base)||location.origin)+'/'; a.target='_blank'; a.rel='noopener noreferrer';
     lk.append(a);
     wrap.append(lk);
     wrap.append(el('div','footer-note',t('Map: Natural Earth (public domain). Fonts: Fraunces and Manrope (SIL Open Font License). Equipment icons: drawn by us. ','মানচিত্র: Natural Earth (পাবলিক ডোমেইন)। ফন্ট: Fraunces ও Manrope (SIL Open Font License)। ইকুইপমেন্ট আইকন: আমাদের আঁকা। ')+DISCLAIMER()));
