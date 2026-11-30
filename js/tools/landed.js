@@ -140,7 +140,7 @@ registerTool({
       else { inp = el('input'); if(type!=='t') inp.inputMode='decimal'; }
       inp.value = S[k];
       inp.oninput = inp.onchange = ()=>{ S[k]=inp.value; if(k==='dest'){ S.vat=DEST[S.dest].vat; Object.assign(S, S.dest==='BD'?BD_DEFAULTS:BLANK_DEFAULTS); OVER={}; ['vat','duty','rd','sd','ait','excise','sws'].forEach(f=>{ const x=grid.querySelector('[data-k='+f+']'); if(x) x.value=S[f]; }); } persist(); showHide(); recalc(); };
-      inp.dataset.k = k; w.append(lab, inp); grid.append(w);
+      inp.dataset.k = k; inp.id = 'lc_' + k; lab.htmlFor = inp.id; w.append(lab, inp); grid.append(w);
     });
     function showHide(){ grid.childNodes.forEach(w=>{ if(!w.dataset||!w.dataset.only) return; w.hidden = w.dataset.only!==S.dest; }); }
     let CUR = [];
