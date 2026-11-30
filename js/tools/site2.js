@@ -127,3 +127,30 @@ registerTool({ id: 'imglib', icon: 'layers', title: ['Image library (preview)', 
     nav.parentNode.insertBefore(btn,nav);}
   menu();document.addEventListener('DOMContentLoaded',menu);
 })();
+
+/* accessibility pass: connect every visible label to its control, name unlabeled selects */
+(function(){
+  let n=0;
+  function pass(){
+    document.querySelectorAll('label:not([for])').forEach(l=>{
+      if(l.querySelector('input,select,textarea'))return;
+      let c=l.nextElementSibling; while(c&&!/^(INPUT|SELECT|TEXTAREA)$/.test(c.tagName)&&!c.querySelector?.('input,select,textarea'))c=c.nextElementSibling;
+      if(c&&!/^(INPUT|SELECT|TEXTAREA)$/.test(c.tagName))c=c.querySelector('input,select,textarea');
+      if(!c&&l.parentElement)c=l.parentElement.querySelector('input,select,textarea');
+      if(!c)return; if(!c.id)c.id='f'+(++n)+'_'+Math.random().toString(36).slice(2,6); l.htmlFor=c.id;});
+    document.querySelectorAll('select:not([id]):not([aria-label])').forEach(s=>{const l=s.closest('div')&&s.closest('div').querySelector('label');if(l&&!l.htmlFor){s.id='s'+(++n);l.htmlFor=s.id;}});
+  }
+  new MutationObserver(()=>{clearTimeout(pass.t);pass.t=setTimeout(pass,60);}).observe(document.body,{childList:true,subtree:true});
+  pass();
+})();
+
+(function(){
+  function pass2(){
+    document.querySelectorAll('.line-edit').forEach(d=>{const i=d.querySelector('input:not([aria-label])'),b=d.querySelector('.lbl b');if(i&&b)i.setAttribute('aria-label',b.textContent);});
+    const pt=document.getElementById('pageTitle'),c=document.getElementById('content');
+    if(pt&&c&&c.querySelector('h1')&&!pt.hidden)pt.hidden=true;
+    document.querySelectorAll('#content h3').forEach(h=>{if(h.getAttribute('aria-level'))return;let p=h.previousElementSibling,found=false;
+      const hs=[...document.querySelectorAll('#content h1,#content h2,#content h3')];const i=hs.indexOf(h);if(i>0&&hs[i-1].tagName==='H1'){h.setAttribute('role','heading');h.setAttribute('aria-level','2');}});
+  }
+  new MutationObserver(()=>{clearTimeout(pass2.t);pass2.t=setTimeout(pass2,80);}).observe(document.body,{childList:true,subtree:true});
+})();

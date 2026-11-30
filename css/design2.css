@@ -90,3 +90,8 @@ table.tbl,.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{text-a
 @media (max-width:899px){#menuBtn{display:inline-block;margin-left:auto}
  .topbar{flex-wrap:wrap}.toplinks{display:none;flex-basis:100%;flex-direction:column;order:9}.toplinks.open{display:flex}
  .toplinks .tl{padding:14px 6px;font-size:16px;border-bottom:1px solid #2a435c}}
+[data-theme="dark"]{--teal2:#7fd6cf}[data-theme="dark"] .feat .n,[data-theme="dark"] a .n{color:#7fd6cf}
+[data-theme="dark"] .btn.p{background:#3fb6ae;color:#0b1a2a}[data-theme="dark"] .btn.p:hover{background:#7fd6cf}
+.result .big{background:none;-webkit-text-fill-color:currentColor;color:var(--teal2)}
+[data-theme="dark"] .result .big{color:#7fd6cf}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#12263A;padding:10px 14px;z-index:100;font-weight:600}.skip:focus{left:8px;top:8px}
