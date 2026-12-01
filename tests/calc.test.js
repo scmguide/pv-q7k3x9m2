@@ -41,6 +41,13 @@ let fail = 0; const ok = (n, c, d) => { console.log((c ? 'PASS ' : 'FAIL ') + n 
   const dutyv = await p.locator('[data-k=duty]').inputValue(); ok('SG duty starts blank', dutyv === '', dutyv);
   // goods 5000 + freight 2500 + ins 22.5 = 7522.5 ; GST 9% = 677.025 ; +850 local = 9049.52/9049.53
   ok('SG landed total ~9,049.5', /9,?049\.5[23]/.test(t), (t.match(/Total[^\n]*\n?[^\n]*/) || [''])[0]);
+  // batch 2 countries
+  for (const [k, nm, rate] of [['NOR', 'Norway', '25'], ['CHE', 'Switzerland', '8.1'], ['SAU', 'Saudi Arabia', '15'], ['MEX', 'Mexico', '16'], ['THA', 'Thailand', '7']]) {
+    await sel('dest', k); t = await text();
+    ok(nm + ' shows official data notice', new RegExp('Official data for ' + nm).test(t));
+    ok(nm + ' VAT field = ' + rate, (await p.locator('[data-k=vat]').inputValue()) === rate);
+  }
+  await sel('dest', 'BRA'); t = await text(); ok('Brazil: no official data held', /No official data held for Brazil/.test(t));
   await sel('dest', 'IN'); t = await text();
   ok('India: no official data notice', /No official data held for India/.test(t));
   ok('India VAT blank', (await p.locator('[data-k=vat]').inputValue()) === '');
