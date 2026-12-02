@@ -237,5 +237,73 @@ window.COUNTRYTAX={
    "rate": 7,
    "src": "https://www.rd.go.th/english/6043.html"
   }
+ },
+ "DE": {
+  "name": "Germany",
+  "vatLabel": "VAT (USt)",
+  "read": "2026-12-02",
+  "facts": [],
+  "vat": {
+   "rate": 19,
+   "src": "https://www.gesetze-im-internet.de/ustg_1980/__12.html"
+  }
+ },
+ "FR": {
+  "name": "France",
+  "vatLabel": "VAT (TVA)",
+  "read": "2026-12-02",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Two reduced VAT rates exist (10% and 5.5%) for specific goods and services",
+    "src": "https://www.impots.gouv.fr/international-professionnel/questions/quels-sont-les-principaux-impots-existant-en-france"
+   }
+  ],
+  "vat": {
+   "rate": 20,
+   "src": "https://www.impots.gouv.fr/international-professionnel/questions/quels-sont-les-principaux-impots-existant-en-france"
+  }
+ },
+ "ES": {
+  "name": "Spain",
+  "vatLabel": "VAT (IVA)",
+  "read": "2026-12-02",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced VAT rates of 10% and 4% apply to certain goods; some operations are at 0%",
+    "src": "https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html"
+   }
+  ],
+  "vat": {
+   "rate": 21,
+   "src": "https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html"
+  }
+ },
+ "NL": {
+  "name": "Netherlands",
+  "vatLabel": "VAT (BTW)",
+  "read": "2026-12-02",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "A low tariff of 9% applies to many common products such as food, medicines and books; a 0% tariff exists for specific cases",
+    "src": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/vat/vat_in_the_netherlands/calculating_vat/vat_tariffs"
+   }
+  ],
+  "vat": {
+   "rate": 21,
+   "src": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/business/vat/vat_in_the_netherlands/calculating_vat/vat_tariffs"
+  }
+ },
+ "IT": {
+  "name": "Italy",
+  "vatLabel": "VAT (IVA)",
+  "read": "2026-12-02",
+  "facts": [],
+  "vat": {
+   "rate": 22,
+   "src": "https://www.agenziaentrate.gov.it/portale/iva-regole-generali-aliquote-esenzioni-pagamento/norme-generali-e-aliquote"
+  }
  }
 };

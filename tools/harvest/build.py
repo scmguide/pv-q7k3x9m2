@@ -1,6 +1,7 @@
 import re,json,sys,importlib
 from fetch import get
-READ='2026-12-01'
+import os
+READ=os.environ.get('READ','2026-12-01')
 TARIFF={'GB':[('UK Trade Tariff (official)','https://www.trade-tariff.service.gov.uk/')],'US':[('USITC Harmonized Tariff Schedule (official)','https://hts.usitc.gov/')]}
 out={}
 for modname,var in [a.split(':') for a in sys.argv[1:]]:
