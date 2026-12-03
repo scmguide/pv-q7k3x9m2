@@ -305,5 +305,63 @@ window.COUNTRYTAX={
    "rate": 22,
    "src": "https://www.agenziaentrate.gov.it/portale/iva-regole-generali-aliquote-esenzioni-pagamento/norme-generali-e-aliquote"
   }
+ },
+ "IE": {
+  "name": "Ireland",
+  "vatLabel": "VAT",
+  "read": "2026-12-03",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 13.5% and 9% apply to certain goods and services",
+    "src": "https://www.revenue.ie/en/vat/vat-rates/historical-vat-rates/index.aspx"
+   }
+  ],
+  "vat": {
+   "rate": 23,
+   "src": "https://www.revenue.ie/en/vat/vat-rates/historical-vat-rates/index.aspx"
+  }
+ },
+ "FI": {
+  "name": "Finland",
+  "vatLabel": "VAT (ALV)",
+  "read": "2026-12-03",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "The general rate rose from 24% to 25.5% in September 2024; reduced rates of 14% and 10% exist",
+    "src": "https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/vat/rates-of-vat/"
+   }
+  ],
+  "vat": {
+   "rate": 25.5,
+   "src": "https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/vat/rates-of-vat/"
+  }
+ },
+ "CN": {
+  "name": "China",
+  "vatLabel": "VAT",
+  "read": "2026-12-03",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "A 9% rate applies to specified categories (reduced from 10% by the same 2019 announcement); a 6% rate also exists",
+    "src": "https://www.chinatax.gov.cn/n810219/n810744/n4016641/n4016661/c4162236/content.html"
+   }
+  ],
+  "vat": {
+   "rate": 13,
+   "src": "https://www.chinatax.gov.cn/n810219/n810744/n4016641/n4016661/c4162236/content.html"
+  }
+ },
+ "KR": {
+  "name": "South Korea",
+  "vatLabel": "VAT",
+  "read": "2026-12-03",
+  "facts": [],
+  "vat": {
+   "rate": 10,
+   "src": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7696"
+  }
  }
 };
