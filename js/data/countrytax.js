@@ -363,5 +363,57 @@ window.COUNTRYTAX={
    "rate": 10,
    "src": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7696"
   }
+ },
+ "BE": {
+  "name": "Belgium",
+  "vatLabel": "VAT (BTW/TVA)",
+  "read": "2026-12-04",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Intermediate rate 12% and reduced rate 6% apply to certain goods and services",
+    "src": "https://finance.belgium.be/en/enterprises/vat/vat-obligation/rates-and-calculation/vat-rates"
+   }
+  ],
+  "vat": {
+   "rate": 21,
+   "src": "https://finance.belgium.be/en/enterprises/vat/vat-obligation/rates-and-calculation/vat-rates"
+  }
+ },
+ "SE": {
+  "name": "Sweden",
+  "vatLabel": "VAT (moms)",
+  "read": "2026-12-04",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 12% and 6% apply to certain goods and services",
+    "src": "https://www.skatteverket.se/foretag/moms/saljavarorochtjanster/momssatserochundantagfranmoms.4.58d555751259e4d66168000409.html"
+   }
+  ],
+  "vat": {
+   "rate": 25,
+   "src": "https://www.skatteverket.se/foretag/moms/saljavarorochtjanster/momssatserochundantagfranmoms.4.58d555751259e4d66168000409.html"
+  }
+ },
+ "DK": {
+  "name": "Denmark",
+  "vatLabel": "VAT (moms)",
+  "read": "2026-12-04",
+  "facts": [],
+  "vat": {
+   "rate": 25,
+   "src": "https://info.skat.dk/data.aspx?oid=1921136"
+  }
+ },
+ "PL": {
+  "name": "Poland",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "facts": [],
+  "vat": {
+   "rate": 23,
+   "src": "https://podatki.gov.pl/en/value-added-tax/general-vat-rules-and-rates"
+  }
  }
 };
