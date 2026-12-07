@@ -9,6 +9,11 @@ window.COUNTRYTAX={
     "k": "dutynote",
     "text": "Duty applies only to intoxicating liquors, tobacco, motor vehicles and petroleum products; other goods pay GST only",
     "src": "https://www.customs.gov.sg/doing-business/import-operations/import-procedures/import-procedures-overview/"
+   },
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: GST relief for goods (not liquor or tobacco) imported by post or air with CIF value up to SGD 400; not for sea or land (page read 2026-12-04)",
+    "src": "https://www.customs.gov.sg/doing-business/import-operations/import-procedures/importing-by-postal-or-courier-service/"
    }
   ],
   "vat": {
@@ -24,7 +29,18 @@ window.COUNTRYTAX={
   "name": "United Kingdom",
   "vatLabel": "Import VAT",
   "read": "2026-12-01",
-  "facts": [],
+  "facts": [
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: Customs Duty applies to non-excise goods only when worth more than GBP 135 (Great Britain) (page read 2026-12-04)",
+    "src": "https://www.gov.uk/goods-sent-from-abroad/tax-and-duty"
+   },
+   {
+    "k": "deminimis",
+    "text": "Gifts worth GBP 39 or less are not charged VAT on import (page read 2026-12-04)",
+    "src": "https://www.gov.uk/goods-sent-from-abroad/tax-and-duty"
+   }
+  ],
   "vat": {
    "rate": 20,
    "src": "https://www.gov.uk/vat-rates"
@@ -44,7 +60,13 @@ window.COUNTRYTAX={
   "name": "Canada",
   "vatLabel": "GST (federal)",
   "read": "2026-12-01",
-  "facts": [],
+  "facts": [
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: mailed items worth CAD 20 or less have no duty or tax payable (some goods excluded, e.g. tobacco, alcohol) (page read 2026-12-04)",
+    "src": "https://www.cbsa-asfc.gc.ca/import/courier/menu-eng.html"
+   }
+  ],
   "vat": {
    "rate": 5,
    "src": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html"
@@ -126,7 +148,13 @@ window.COUNTRYTAX={
   "name": "Japan",
   "vatLabel": "Consumption tax",
   "read": "2026-12-01",
-  "facts": [],
+  "facts": [
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: goods with total customs value of JPY 10,000 or less are exempt from customs duty and consumption tax (excises and some designated articles excluded) (page read 2026-12-04)",
+    "src": "https://www.customs.go.jp/english/c-answer_e/imtsukan/1006_e.htm"
+   }
+  ],
   "vat": {
    "rate": 10,
    "src": "https://www.customs.go.jp/english/c-answer_e/imtsukan/1111_e.htm"
@@ -136,7 +164,13 @@ window.COUNTRYTAX={
   "name": "Australia",
   "vatLabel": "GST",
   "read": "2026-12-01",
-  "facts": [],
+  "facts": [
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: for most goods worth AUD 1,000 or less there are no duties or taxes (tobacco and alcohol excluded) (page read 2026-12-04)",
+    "src": "https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/how-to-import/import-declaration"
+   }
+  ],
   "vat": {
    "rate": 10,
    "src": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/in-detail/rules-for-specific-transactions/international-transactions/gst-and-imported-goods"
@@ -150,7 +184,13 @@ window.COUNTRYTAX={
   "name": "New Zealand",
   "vatLabel": "GST",
   "read": "2026-12-01",
-  "facts": [],
+  "facts": [
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: no duty or GST collected unless the item or shipment is worth over NZD 1,000 (not for alcohol or tobacco) (page read 2026-12-04)",
+    "src": "https://www.customs.govt.nz/sending-and-receiving/duty-and-gst/duty-and-allowances"
+   }
+  ],
   "vat": {
    "rate": 15,
    "src": "https://www.customs.govt.nz/sending-and-receiving/duty-and-gst"
@@ -169,6 +209,11 @@ window.COUNTRYTAX={
     "k": "vatnote",
     "text": "Food items carry a lower rate of 15%",
     "src": "https://www.toll.no/en/online-shopping/calculation-norwegian-vat"
+   },
+   {
+    "k": "deminimis",
+    "text": "Low-value goods: under the VOEC scheme the seller can charge Norwegian VAT on items worth under NOK 3,000 per item (page read 2026-12-04)",
+    "src": "https://www.skatteetaten.no/en/business-and-organisation/vat-and-duties/vat/foreign/e-commerce-voec/sending-goods-under-the-voec-scheme/"
    }
   ],
   "vat": {
@@ -189,6 +234,11 @@ window.COUNTRYTAX={
     "k": "vatnote",
     "text": "A reduced rate of 2.6% applies to goods listed in Article 25(2)(a) and (abis) of the VAT Act (the standard rate is used for other goods)",
     "src": "https://www.bazg.admin.ch/dam/en/sd-web/E6uJ8zU45LH4/vat-rates-2025-en.pdf"
+   },
+   {
+    "k": "deminimis",
+    "text": "Low-value relief: import tax amounts of up to CHF 5 are not levied, and customs duties under CHF 5 are not levied (page read 2026-12-04)",
+    "src": "https://www.bazg.admin.ch/en/receipt-of-letters-and-parcels"
    }
   ],
   "vat": {
@@ -415,5 +465,249 @@ window.COUNTRYTAX={
    "rate": 23,
    "src": "https://podatki.gov.pl/en/value-added-tax/general-vat-rules-and-rates"
   }
+ },
+ "AT": {
+  "name": "Austria",
+  "vatLabel": "VAT (Umsatzsteuer)",
+  "read": "2026-12-04",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 4.9%, 10% and 13% apply to certain supplies",
+    "src": "https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/steuersaetze-und-steuerbefreiungen-der-umsatzsteuer.html"
+   }
+  ],
+  "vat": {
+   "rate": 20,
+   "src": "https://www.usp.gv.at/themen/steuern-finanzen/umsatzsteuer-ueberblick/steuersaetze-und-steuerbefreiungen-der-umsatzsteuer.html"
+  }
+ },
+ "PT": {
+  "name": "Portugal",
+  "vatLabel": "VAT (IVA)",
+  "read": "2026-12-04",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Mainland rate. The autonomous regions use 16% (Azores) and 22% (Madeira)",
+    "src": "https://www.gov.pt/guias/imposto-sobre-valor-acrescentado-iva-em-portugal"
+   }
+  ],
+  "vat": {
+   "rate": 23,
+   "src": "https://www.gov.pt/guias/imposto-sobre-valor-acrescentado-iva-em-portugal"
+  }
+ },
+ "CZ": {
+  "name": "Czechia",
+  "vatLabel": "VAT (DPH)",
+  "read": "2026-12-04",
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "A reduced rate of 12% applies to certain goods and services",
+    "src": "https://portal.gov.cz/en/informace/general-vat-rules-and-rates-INF-205"
+   }
+  ],
+  "vat": {
+   "rate": 21,
+   "src": "https://portal.gov.cz/en/informace/general-vat-rules-and-rates-INF-205"
+  }
+ },
+ "GR": {
+  "name": "Greece",
+  "vatLabel": "VAT (FPA)",
+  "read": "2026-12-04",
+  "facts": [],
+  "vat": {
+   "rate": 24,
+   "src": "https://aade.gr/en/services-information/useful-guides/commencement-business-activity/basic-vat-rates"
+  }
+ },
+ "HU": {
+  "name": "Hungary",
+  "vatLabel": "VAT (AFA)",
+  "read": "2026-12-04",
+  "facts": [],
+  "vat": {
+   "rate": 27,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_hu.htm"
+  }
+ },
+ "BG": {
+  "name": "Bulgaria",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 20,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 9% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "CY": {
+  "name": "Cyprus",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 19,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,9% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "EE": {
+  "name": "Estonia",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 24,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 9% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "HR": {
+  "name": "Croatia",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 25,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,13% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "LT": {
+  "name": "Lithuania",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 21,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,12% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "LU": {
+  "name": "Luxembourg",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 17,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 8% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "LV": {
+  "name": "Latvia",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 21,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,12% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "MT": {
+  "name": "Malta",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 18,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,7% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "RO": {
+  "name": "Romania",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 21,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 11% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "SI": {
+  "name": "Slovenia",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 22,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,9.5% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
+ },
+ "SK": {
+  "name": "Slovakia",
+  "vatLabel": "VAT",
+  "read": "2026-12-04",
+  "vat": {
+   "rate": 23,
+   "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+  },
+  "facts": [
+   {
+    "k": "vatnote",
+    "text": "Reduced rates of 5%,19% apply to certain goods and services",
+    "src": "https://europa.eu/youreurope/business/finance-and-tax/vat/vat-rules-rates/index_en.htm"
+   }
+  ]
  }
 };

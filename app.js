@@ -3,11 +3,11 @@
 (async function () {
   await initLang(); await initTheme();
   const nav = $('#nav'), content = $('#content'), pageTitle = $('#pageTitle');
-  const order = ['dashboard','ask','visual','landed','route','fx','hs','cbm','loadplan','pallet','truckload','ldm','tripcost','roadrules','freight','modes','compare','lccost','valuation','rfqpo','reorder','country','demurrage','inventory','formulas','units','incoterms','checklist','guide','prompts','learn','aishort','aicourse','logisticscourse','concepts','topics','cookbook','cutoff','glossary','legal','news'];
+  const order = ['dashboard','ask','visual','landed','route','fx','hs','cbm','loadplan','pallet','truckload','ldm','tripcost','roadrules','freight','modes','compare','lccost','valuation','rfqpo','reorder','country','demurrage','inventory','formulas','units','incoterms','checklist','guide','prompts','learn','aishort','aicourse','logisticscourse','concepts','topics','cookbook','cutoff','glossary','legal','news','practice','brokers','ukduty','privacy'];
   const tools = order.map(getTool).filter(Boolean);
   function paintStatic() {
     $('#brandSub').textContent = t('Supply chain toolkit','সাপ্লাই চেইন টুলকিট');
-    $('#sideFoot').textContent = 'v3.10 · '+t('build','বিল্ড')+' 20261130q · ' + t('Free forever. No ads. No personal data collected.','চিরকাল ফ্রি। বিজ্ঞাপন নেই। ব্যক্তিগত তথ্য সংগ্রহ নেই।');
+    $('#sideFoot').textContent = 'v3.10 · '+t('build','বিল্ড')+' 20261203a · ' + t('Free forever. No ads. No tracking. We only receive what you choose to send in the inquiry form.','চিরকাল ফ্রি। বিজ্ঞাপন নেই। ট্র্যাকিং নেই। অনুসন্ধান ফর্মে আপনি যা পাঠান শুধু তা-ই আমরা পাই।');
     { const ab = document.createElement('a'); ab.href = '#/about'; ab.textContent = t('About the creator','নির্মাতার পরিচয়'); ab.style.cssText = 'display:block;margin-top:6px'; $('#sideFoot').append(ab); }
     window.SCMLinkedIn = () => { const a = document.createElement('a'); a.href = 'https://www.linkedin.com/company/global-supply-chain-guide/'; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = t('Follow us on LinkedIn','LinkedIn-এ আমাদের ফলো করুন'); a.style.cssText = 'display:block;margin-top:6px'; return a; };
     $('#sideFoot').append(window.SCMLinkedIn());
@@ -20,12 +20,12 @@
   const NAVG = [
     ['L','Costs and routes','খরচ ও রুট',['landed','route','fx','freight','modes','lccost','compare','rfqpo','demurrage','tripcost']],
     ['L','Loading and transport','লোডিং ও পরিবহন',['cbm','loadplan','pallet','truckload','ldm','roadrules','visual']],
-    ['L','Trade and customs','ট্রেড ও কাস্টমস',['hs','country','valuation','incoterms','checklist','cutoff']],
-    ['L','Planning and reference','পরিকল্পনা ও রেফারেন্স',['inventory','reorder','formulas','units','glossary','news']],
-    ['R','Learn','শিখুন',['learn','aishort','aicourse','logisticscourse','prompts','guide','concepts','topics','cookbook']],
+    ['L','Trade and customs','ট্রেড ও কাস্টমস',['hs','valuation','incoterms','checklist','cutoff','ukduty','brokers']],
+    ['L','Planning and reference','পরিকল্পনা ও রেফারেন্স',['inventory','reorder','formulas','units','glossary','news','practice']],
+    ['R','Learn','শিখুন',['aishort','aicourse','logisticscourse','prompts','guide','concepts','topics','cookbook']],
     ['R','Help and legal','সহায়তা ও আইনি',['ask','legal']]
   ];
-  const TOP = [['home','Home','হোম'],['knowledge','SCM Knowledge','SCM জ্ঞান'],['trade','Global Trade','গ্লোবাল ট্রেড'],['alltools','Tools & Calculators','টুল ও ক্যালকুলেটর'],['country','Country Resources','কান্ট্রি রিসোর্স'],['learn','Knowledge Centre','নলেজ সেন্টার'],['about','About','সম্পর্কে']];
+  const TOP = [['home','Home','হোম'],['knowledge','SCM Knowledge','SCM জ্ঞান'],['trade','Global Trade','গ্লোবাল ট্রেড'],['alltools','Tools & Calculators','টুল ও ক্যালকুলেটর'],['templates','Templates','টেমপ্লেট'],['country','Country Resources','কান্ট্রি রিসোর্স'],['learn','Knowledge Centre','নলেজ সেন্টার'],['about','About','সম্পর্কে']];
   const SECT = {knowledge:'knowledge',topics:'knowledge',trade:'trade',incoterms:'trade',hs:'trade',valuation:'trade',lccost:'trade',checklist:'trade',country:'country',learn:'learn',home:'home',dashboard:'home',about:'about'};
   let mobOpen = null;
   const go = (id) => { if (location.hash === '#/' + id) route(); else location.hash = '#/' + id; };
@@ -52,11 +52,11 @@
   async function route() {
     const id0 = (location.hash.replace(/^#\//, '') || 'home'); const id = id0 === 'dashboard' ? 'home' : id0;
     const tl = getTool(id) || getTool('dashboard');
-    mobOpen = null; paintNav(SECT[tl.id] || 'alltools');
+    mobOpen = null; paintNav(tl.id === 'templates' ? 'templates' : (SECT[tl.id] || 'alltools'));
     pageTitle.textContent = t(tl.title[0], tl.title[1]);
     content.replaceChildren();
     await tl.render(content);
-    if (!['home','knowledge','trade','alltools','imglib'].includes(tl.id)) { const hd = el('div','pghead'); const cr = el('div','crumb'); const ca = el('a','',t('Home','হোম')); ca.href='#/home'; cr.append(ca, document.createTextNode(' / ')); const cb = el('a','',t('Tools & Calculators','টুল ও ক্যালকুলেটর')); cb.href='#/alltools'; cr.append(cb); hd.append(cr, el('h1','',t(tl.title[0],tl.title[1])), el('p','',t(tl.blurb[0],tl.blurb[1]))); const bd = el('div','pgbody'); while (content.firstChild) bd.append(content.firstChild); content.append(hd, bd); }
+    if (!['home','knowledge','trade','alltools','imglib','templates'].includes(tl.id)) { const hd = el('div','pghead'); const cr = el('div','crumb'); const ca = el('a','',t('Home','হোম')); ca.href='#/home'; cr.append(ca, document.createTextNode(' / ')); const cb = el('a','',t('Tools & Calculators','টুল ও ক্যালকুলেটর')); cb.href='#/alltools'; cr.append(cb); hd.append(cr, el('h1','',t(tl.title[0],tl.title[1])), el('p','',t(tl.blurb[0],tl.blurb[1]))); const bd = el('div','pgbody'); while (content.firstChild) bd.append(content.firstChild); content.append(hd, bd); }
     if (window.initExport) window.initExport(content);
     window.scrollTo(0, 0);
   }

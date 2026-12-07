@@ -7,6 +7,7 @@ registerTool({
   title:['HS Code Lookup','এইচএস কোড খোঁজ'],
   blurb:['Search 5,600+ HS 2022 codes, see the chapter, and open official US / UK / EU / BD / MY tariffs.','৫,৬০০+ HS 2022 কোড খুঁজুন, চ্যাপ্টার দেখুন, অফিসিয়াল US / UK / EU / BD / MY ট্যারিফ খুলুন।'],
   async render(root){
+    await SCMLoad('js/data/hs.js');
     const wrap=el('div');
     const sb=el('div','searchbig'); sb.append(iconEl('search',18));
     const inp=el('input'); inp.placeholder=t('Search a product or code: "cotton shirt", "led", "8517"...','পণ্য বা কোড খুঁজুন: "cotton shirt", "led", "8517"...');
@@ -24,11 +25,11 @@ registerTool({
       d.append(meta);
       const links=el('div','btnrow');
       const add=(name,url)=>{ const a=el('a','btn g',name); a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; a.style.textDecoration='none'; links.append(a); };
+      add(t('Malaysia Customs HS Explorer','মালয়েশিয়া MySST ট্যারিফ'),'http://mysstext.customs.gov.my/tariff/');
       add('US HTS (USITC)','https://hts.usitc.gov/search?query='+encodeURIComponent(code.slice(0,4)+'.'+code.slice(4)));
       add('UK Trade Tariff','https://www.trade-tariff.service.gov.uk/subheadings/'+code+'0000-80');
       add('EU TARIC','https://ec.europa.eu/taxation_customs/dds2/taric/taric_consultation.jsp?Lang=en&SimDate=&Area=&MeasType=&StartPubDate=&EndPubDate=&MeasText=&GoodsText=&op=&Taric='+code+'&search_text=goods&textSearch=&LangDescr=en&OrderNum=&Regulation=&measStartDat=&measEndDat=');
       add(t('Bangladesh Customs','বাংলাদেশ কাস্টমস'),'http://bangladeshcustoms.gov.bd/');
-      add(t('Malaysia MySST tariff','মালয়েশিয়া MySST ট্যারিফ'),'https://mysst.customs.gov.my/');
       d.append(links);
       const tip=el('div','m',t('Duty rates depend on destination AND origin (trade agreements). Enter the rate you find into the Landed Cost tool.','শুল্ক হার গন্তব্য ও উৎস দুটোর ওপরই নির্ভর করে (বাণিজ্য চুক্তি)। যে হার পাবেন তা ল্যান্ডেড কস্ট টুলে বসান।'));
       tip.style.marginTop='10px'; d.append(tip);

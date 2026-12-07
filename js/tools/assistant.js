@@ -117,7 +117,7 @@ function skillDocs(q) {
   return { title: (imp ? 'Typical import' : 'Typical export') + ' documents', lines: L.concat(['This is a general list. Exact requirements depend on the country and the goods: confirm on the official customs site. For Bangladesh, sourced notes are in Country Resources.']), links: [['Open Country Resources', '#/country'], ['Open the Import/Export checklist', '#/checklist']] };
 }
 let hsLoading = null;
-function loadHs() { if (typeof HS_CODES !== 'undefined') return Promise.resolve(); if (!hsLoading) hsLoading = new Promise(r => { const s = document.createElement('script'); s.src = 'js/data/hs.js'; s.onload = r; s.onerror = r; document.head.append(s); }); return hsLoading; }
+function loadHs() { if (typeof HS_CODES !== 'undefined') return Promise.resolve(); return SCMLoad('js/data/hs.js'); }
 async function skillHs(q) {
   if (!/\bhs\b|hs code|harmoni[sz]ed|tariff (?:code|heading)/i.test(q)) return null;
   await loadHs(); if (typeof HS_CODES === 'undefined') return { title: 'HS code', lines: ['The HS data did not load. Try the HS lookup tool.'], links: [['Open HS lookup', '#/hslookup']] };
@@ -139,7 +139,7 @@ async function answer(q, out) {
   s.forEach(r => { const c = document.createElement('div'); c.className = 'notebox'; c.style.marginBottom = '10px'; const h = document.createElement('b'); h.textContent = r.title; c.append(h); r.lines.forEach(L => { const p = document.createElement('p'); p.textContent = L; c.append(p); }); r.links.forEach(([tx, u]) => { const a = document.createElement('a'); a.href = u; a.textContent = tx; c.append(a); }); out.append(c); });
 }
 
-registerTool({ id: 'assistant', icon: 'search', title: ['SCM Assistant (preview)', 'SCM সহকারী (প্রিভিউ)'], blurb: ['Ask in plain words: CBM, reorder point, Incoterm choice, official import-tax data held. Runs in your browser.', ''], async render(root) {
+registerTool({ id: 'assistant', icon: 'search', title: ['SCM Assistant', 'SCM সহকারী'], blurb: ['Ask in plain words: CBM, reorder point, Incoterm choice, official import-tax data held. Runs in your browser.', ''], async render(root) {
   const w = el('div'); w.append(el('p','m','A free assistant that works only on jobs it can do correctly. It shows its formulas and sources, runs in your browser, and sends nothing anywhere.'));
   const b = el('div', 'pgbody'); const form = el('form'); form.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
   const inp = document.createElement('input'); inp.type = 'text'; inp.id = 'asstQ'; inp.maxLength = 400; inp.style.cssText = 'flex:1;min-width:240px'; inp.placeholder = 'e.g. 150 cartons 60x40x35 cm, 18 kg each';
